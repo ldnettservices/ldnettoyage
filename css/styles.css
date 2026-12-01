@@ -311,7 +311,7 @@ ul { list-style: none; }
 .footer { background: var(--darker); color: rgba(255,255,255,.75); }
 .footer__inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; padding: 72px 28px 48px; max-width: 1200px; margin: 0 auto; }
 
-.footer__logo { height: 72px; width: auto; object-fit: contain; margin-bottom: 16px; filter: brightness(0) invert(1); }
+.footer__logo { height: 72px; width: auto; object-fit: contain; margin-bottom: 16px; background: #fff; padding: 6px 12px; border-radius: 10px; }
 .footer__tagline { font-size: .9rem; color: rgba(255,255,255,.5); line-height: 1.7; margin-bottom: 20px; }
 .footer__contact-quick { display: flex; flex-direction: column; gap: 8px; }
 .footer__phone { font-size: 1.1rem; font-weight: 800; color: var(--white); transition: color var(--transition); }
