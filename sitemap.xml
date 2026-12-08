@@ -15,7 +15,15 @@
   <!-- Débarras -->
   <url>
     <loc>https://ldnetservices.fr/debarras</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Espaces verts -->
+  <url>
+    <loc>https://ldnetservices.fr/espaces-verts</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
