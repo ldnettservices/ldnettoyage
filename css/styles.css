@@ -438,3 +438,19 @@ ul { list-style: none; }
 @media (max-width: 600px) { .temoignages__grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 768px) { .logo img { height: 56px; } .header__inner { height: 80px; } }
+
+/* ===== RGPD : case de consentement + anti-spam ===== */
+.form-consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 6px; font-size: .9rem; line-height: 1.45; }
+.form-consent input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--primary, #6382f7); }
+.form-consent a { text-decoration: underline; }
+.form-group--hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* ===== Barre « Devis gratuit » fixe sur mobile ===== */
+.mobile-cta { display: none; }
+@media (max-width: 768px) {
+  .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
+  .mobile-cta a { flex: 1; text-align: center; padding: 13px 8px; border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; }
+  .mobile-cta__call { background: #f1f3fb; color: #1e1e4f; border: 1px solid #d6dcf5; }
+  .mobile-cta__devis { background: #6382f7; color: #fff; }
+  body { padding-bottom: 76px; }
+}

@@ -44,9 +44,10 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 // ===== FORM → N8N WEBHOOK =====
-const WEBHOOK = 'https://n8n-formation.isao.io/webhook/cleanpro-lead-capture';
+const WEBHOOK = '/api/devis';
 
-document.getElementById('devisForm').addEventListener('submit', async (e) => {
+const devisForm = document.getElementById('devisForm');
+if (devisForm) devisForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const btnText = document.getElementById('btnText');
@@ -58,6 +59,9 @@ document.getElementById('devisForm').addEventListener('submit', async (e) => {
   errorEl.style.display = 'none';
 
   if (!form.checkValidity()) { form.reportValidity(); return; }
+
+  // Anti-spam : champ invisible rempli = robot, on ignore sans rien envoyer
+  if (form.website && form.website.value) { successEl.style.display = 'block'; form.reset(); return; }
 
   btnText.style.display = 'none';
   btnLoading.style.display = 'inline';
@@ -71,16 +75,22 @@ document.getElementById('devisForm').addEventListener('submit', async (e) => {
     telephone: form.telephone.value.trim(),
     service: form.service.value,
     message: form.message.value.trim(),
+    page: window.location.pathname,
     source: window.location.hostname || 'ldnettoyage',
+    consentement_rgpd: form.rgpd ? form.rgpd.checked : false,
     date: new Date().toISOString(),
   };
 
   try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
     const res = await fetch(WEBHOOK, {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    clearTimeout(timer);
     if (res.ok) {
       successEl.style.display = 'block';
       form.reset();
