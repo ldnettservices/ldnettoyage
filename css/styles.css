@@ -458,3 +458,8 @@ ul { list-style: none; }
 /* Encart avis Google */
 .trust-box__source { font-weight: 800; font-size: 1.1rem; color: var(--text); margin-bottom: 10px; }
 .trust-mini a { color: inherit; text-decoration: underline; }
+
+/* Section locale des pages villes */
+#local-ville p { margin-bottom: 14px; line-height: 1.7; }
+#local-ville a, .temoignages__cta a:not(.btn-primary) { text-decoration: underline; }
+#local-ville .section-title { margin-bottom: 18px; }
