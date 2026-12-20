@@ -454,3 +454,7 @@ ul { list-style: none; }
   .mobile-cta__devis { background: #6382f7; color: #fff; }
   body { padding-bottom: 76px; }
 }
+
+/* Encart avis Google */
+.trust-box__source { font-weight: 800; font-size: 1.1rem; color: var(--text); margin-bottom: 10px; }
+.trust-mini a { color: inherit; text-decoration: underline; }
